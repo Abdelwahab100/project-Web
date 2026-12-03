@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student ID Studio — Create your digital identity</title>
+  <meta name="description" content="Design and customize your own digital student ID card and see it update live.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ A. TOP NAVIGATION BAR ============ -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <rect x="3" y="5" width="18" height="14" rx="3"></rect>
+            <circle cx="9" cy="11" r="1.8" fill="currentColor" stroke="none"></circle>
+            <path d="M6.5 16c.7-1.6 4.3-1.6 5 0M14.5 10h3.5M14.5 13.5h2.5"></path>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1>Student ID Studio</h1>
+          <p>Create your digital identity</p>
+        </div>
+      </div>
+
+      <!-- Theme control: switches the interface between light and dark -->
+      <button type="button" class="icon-btn" id="themeToggle" aria-pressed="false" aria-label="Switch to dark mode" title="Switch theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ B. MAIN WORKSPACE ============ -->
+  <main class="workspace">
+
+    <!-- LEFT PANEL: Customize your card -->
+    <section class="panel panel-form" aria-labelledby="formTitle">
+      <div class="panel-head">
+        <div>
+          <h2 id="formTitle">Customize your card</h2>
+          <p>Fill in your details, then choose a look.</p>
+        </div>
+        <button type="button" class="text-btn" id="sampleBtn">Fill sample data</button>
+      </div>
+
+      <form id="cardForm" novalidate>
+
+        <!-- Personal information -->
+        <fieldset class="group">
+          <legend>Personal information</legend>
+
+          <div class="field">
+            <label for="fullName">Full name</label>
+            <input type="text" id="fullName" name="fullName" placeholder="e.g. Sara Benali" autocomplete="name" data-live required aria-describedby="fullNameError">
+            <p class="field-error" id="fullNameError" aria-live="polite"></p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="studentId">Student ID</label>
+              <input type="text" id="studentId" name="studentId" placeholder="e.g. SID-2026-0142" autocomplete="off" data-live required aria-describedby="studentIdError">
+              <p class="field-error" id="studentIdError" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="academicYear">Academic year</label>
+              <select id="academicYear" name="academicYear" data-live>
+                <option value="">Select year</option>
+                <option value="Year 1">Year 1</option>
+                <option value="Year 2">Year 2</option>
+                <option value="Year 3">Year 3</option>
+                <option value="Year 4">Year 4</option>
+                <option value="Year 5">Year 5</option>
+                <option value="Graduate">Graduate</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="university">University / Institution</label>
+            <input type="text" id="university" name="university" placeholder="e.g. Northbridge University" autocomplete="organization" data-live required aria-describedby="universityError">
+            <p class="field-error" id="universityError" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="department">Department / Major</label>
+            <input type="text" id="department" name="department" placeholder="e.g. Computer Science" autocomplete="off" data-live>
+          </div>
+
+          <div class="field">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" placeholder="name@university.edu" autocomplete="email" data-live required aria-describedby="emailError">
+            <p class="field-error" id="emailError" aria-live="polite"></p>
+          </div>
+        </fieldset>
+
+        <!-- Card customization -->
+        <fieldset class="group">
+          <legend>Card appearance</legend>
+
+          <div class="field">
+            <span class="field-label" id="colorLabel">Card color</span>
+            <div class="swatches" role="radiogroup" aria-labelledby="colorLabel">
+              <label class="swatch" style="--swatch:#4338CA" title="Indigo">
+                <input type="radio" name="cardColor" value="#4338CA" data-ink="light" checked>
+                <span class="swatch-dot"></span>
+                <span class="visually-hidden">Indigo</span>
+              </label>
+              <label class="swatch" style="--swatch:#6D28D9" title="Violet">
+                <input type="radio" name="cardColor" value="#6D28D9" data-ink="light">
+                <span class="swatch-dot"></span>
+                <span class="visually-hidden">Violet</span>
+              </label>
+              <label class="swatch" style="--swatch:#1D4ED8" title="Blue">
+                <input type="radio" name="cardColor" value="#1D4ED8" data-ink="light">
+                <span class="swatch-dot"></span>
+                <span class="visually-hidden">Blue</span>
+              </label>
+              <label class="swatch" style="--swatch:#1E293B" title="Graphite">
+                <input type="radio" name="cardColor" value="#1E293B" data-ink="light">
+                <span class="swatch-dot"></span>
+                <span class="visually-hidden">Graphite</span>
+              </label>
+              <label class="swatch" style="--swatch:#E6E8F7" title="Pearl">
+                <input type="radio" name="cardColor" value="#E6E8F7" data-ink="dark">
+                <span class="swatch-dot"></span>
+                <span class="visually-hidden">Pearl</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-label" id="inkLabel">Text color</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="inkLabel">
+              <label>
+                <input type="radio" name="inkColor" id="ink-light" value="#FFFFFF" checked>
+                <span>Light</span>
+              </label>
+              <label>
+                <input type="radio" name="inkColor" id="ink-dark" value="#15151F">
+                <span>Dark</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="switches">
+            <label class="switch">
+              <span class="switch-text">Show student ID</span>
+              <input type="checkbox" id="showStudentId" role="switch" checked>
+              <span class="track" aria-hidden="true"></span>
+            </label>
+            <label class="switch">
+              <span class="switch-text">Show academic year</span>
+              <input type="checkbox" id="showAcademicYear" role="switch" checked>
+              <span class="track" aria-hidden="true"></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Actions -->
+        <div class="actions">
+          <button type="submit" class="btn btn-primary" id="generateBtn">Generate card</button>
+          <div class="actions-row">
+            <button type="button" class="btn btn-secondary" id="downloadBtn">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"></path>
+              </svg>
+              Download PNG
+            </button>
+            <button type="button" class="btn btn-ghost" id="resetBtn">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"></path>
+              </svg>
+              Reset
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- RIGHT PANEL: Live preview -->
+    <section class="panel panel-preview" aria-labelledby="previewTitle">
+      <div class="panel-head">
+        <div>
+          <h2 id="previewTitle">Live preview</h2>
+          <p>Your card updates as you type.</p>
+        </div>
+        <span class="status"><span class="status-dot" aria-hidden="true"></span>Live</span>
+      </div>
+
+      <div class="stage">
+        <div class="card-stage">
+
+          <!-- The student ID card -->
+          <article class="id-card" id="idCard" aria-label="Student ID card preview">
+            <header class="card-top">
+              <span class="card-logo" aria-hidden="true">
+                <svg viewBox="0 0 36 36" width="100%" height="100%">
+                  <rect width="36" height="36" rx="10" fill="currentColor" opacity=".16"></rect>
+                  <path d="M18 7l11 11-11 11L7 18z" fill="currentColor"></path>
+                  <circle cx="18" cy="18" r="4" style="fill: var(--card-bg)"></circle>
+                </svg>
+              </span>
+              <p class="card-university" id="cardUniversity">Your university</p>
+              <p class="card-label">Student ID card</p>
+            </header>
+
+            <div class="card-body">
+              <div class="card-avatar" id="cardInitials" aria-hidden="true">ID</div>
+              <div class="card-identity">
+                <h3 class="card-name" id="cardName">Your full name</h3>
+                <p class="card-department" id="cardDepartment">Your department</p>
+              </div>
+            </div>
+
+            <footer class="card-bottom">
+              <div class="card-meta" id="cardMeta">
+                <div class="meta-item" id="idField">
+                  <span class="meta-label">Student ID</span>
+                  <span class="meta-value" id="cardId">SID-0000</span>
+                </div>
+                <div class="meta-item" id="yearField">
+                  <span class="meta-label">Academic year</span>
+                  <span class="meta-value" id="cardYear">—</span>
+                </div>
+              </div>
+              <div class="card-line">
+                <span class="card-email" id="cardEmail">name@university.edu</span>
+                <span class="card-number" id="cardNumber">0000 0000 0000</span>
+              </div>
+            </footer>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast notifications are added here by JavaScript -->
+  <div class="toast-region" id="toastRegion" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
